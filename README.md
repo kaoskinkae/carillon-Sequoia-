@@ -1,7 +1,5 @@
 # Carillon — Hackintosh Boot Chime for macOS Sonoma & Sequoia
 
-![Captura de pantalla 2025-04-05 a las 10 52 17](https://github.com/user-attachments/assets/f96706be-0192-4985-8920-08d1dda7a5e7
-
 **Carillon** is an open-source utility for Hackintosh systems that restores the classic Mac startup chime using a native `launchd` daemon for early playback before the login screen. Compatible with macOS 14 Sonoma, 15 Sequoia, and earlier versions via USB audio, `AppleALC`, or `AppleHDA.kext`. *(Not for genuine Macs).*
 
 ## Quick Setup
