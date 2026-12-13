@@ -46,3 +46,5 @@ If manual playback works, check when the output device becomes available. The pl
 Run `sudo launchctl bootout system /Library/LaunchDaemons/com.hackintosh.sound.plist`. Remove only the two files installed above and restore any previous copies.
 
 [Verify the ZIP checksum](https://github.com/kaoskinkae/kaoskinkae/blob/main/CHECKSUMS.md#carillon-sequoia-) · [Creator directory](https://github.com/kaoskinkae/kaoskinkae/blob/main/CREDITS.md)
+
+[![GitHub · kaoskinkae | YouTube · Hackintosh España — More than a club...](https://raw.githubusercontent.com/kaoskinkae/kaoskinkae/main/assets/signature.svg)](https://www.youtube.com/channel/UC9ZWGmlQehkUruNIhNRYwBw)
