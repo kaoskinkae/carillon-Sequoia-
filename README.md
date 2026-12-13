@@ -1,34 +1,42 @@
-# Carillon — Hackintosh Boot Chime for macOS Sonoma & Sequoia
+# Carillon startup chime for Sonoma and Sequoia
 
-**Carillon** is an open-source utility for Hackintosh systems that restores the classic Mac startup chime using a native `launchd` daemon for early playback before the login screen. Compatible with macOS 14 Sonoma, 15 Sequoia, and earlier versions via USB audio, `AppleALC`, or `AppleHDA.kext`. *(Not for genuine Macs).*
+This version plays an AIFF sound when macOS loads a system daemon. Playback depends on the audio device being available at that point in startup.
 
-## Check the audio path
+## Check the downloaded files
 
-Play the chime from Terminal before installing the daemon.
+Open [Carrilon.chime.zip (1.0)](https://github.com/kaoskinkae/carillon-Sequoia-/releases/tag/1.0) and extract `Chime.aiff` and `com.hackintosh.sound.plist`. For the Nicoswd executable, use the [other Carillon guide](https://github.com/kaoskinkae/Hackintosh-Chime-Boot-Sound).
+
+From the extracted folder, inspect the daemon and preview the sound at a comfortable volume.
 
 ```bash
-afplay /Library/Sounds/Chime.aiff
+plutil -p com.hackintosh.sound.plist
+/usr/bin/afplay ./Chime.aiff
 ```
 
-Run this check after copying the sound in step 1. If playback fails, check the file and output device before loading the daemon. If your package contains `com.nicoswd.Carillon.plist`, follow the [Carillon executable guide](https://github.com/kaoskinkae/Hackintosh-Chime-Boot-Sound) instead.
+The version 1.0 plist passes `/usr/local/bin/Chime.aiff` to `/usr/bin/afplay`. If you change the location, update the matching argument in your copy of the plist.
 
-## Quick setup
+## Install
 
-1. **Copy Files:** 
-   * Place `com.hackintosh.sound.plist` in `/Library/LaunchDaemons/`
-   * Place `Chime.aiff` in `/Library/Sounds/` *(create the folder if missing)*
-2. **Apply Permissions & Load Daemon via Terminal:**
-   ```bash
-   sudo chown root:wheel /Library/LaunchDaemons/com.hackintosh.sound.plist
-   sudo chmod 644 /Library/LaunchDaemons/com.hackintosh.sound.plist
-   sudo chown root:wheel /Library/Sounds/Chime.aiff
-   sudo chmod 644 /Library/Sounds/Chime.aiff
-   sudo launchctl bootstrap system /Library/LaunchDaemons/com.hackintosh.sound.plist
-   ```
-3. **Verify:** Restart and listen for the chime before login.
+Review the files before installing a system daemon. Check both destinations first and preserve any existing files. Run these commands from the extracted folder for a new installation.
+
+```bash
+sudo mkdir -p /usr/local/bin
+sudo install -o root -g wheel -m 644 Chime.aiff /usr/local/bin/Chime.aiff
+sudo install -o root -g wheel -m 644 com.hackintosh.sound.plist /Library/LaunchDaemons/com.hackintosh.sound.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.hackintosh.sound.plist
+```
+
+## Verify and troubleshoot
+
+Restart and listen for the chime. If it is silent, test the installed audio file and inspect the service.
+
+```bash
+/usr/bin/afplay /usr/local/bin/Chime.aiff
+sudo launchctl print system/com.hackintosh.sound
+```
+
+If manual playback works, check when the output device becomes available. The plist uses `RunAtLoad` and retries unsuccessful exits. Its two-second throttle limits relaunch frequency.
 
 ## Uninstall
 
- Run `sudo launchctl bootout system /Library/LaunchDaemons/com.hackintosh.sound.plist` followed by removing the plist and audio files.
-
-*For custom audio files, replace `Chime.aiff` maintaining the same filename and permissions. Report issues on the [GitHub repository](https://github.com/kaoskinkae/carillon-Sequoia-/issues).*
+Run `sudo launchctl bootout system /Library/LaunchDaemons/com.hackintosh.sound.plist`. Remove only the two files installed above and restore any previous copies.
