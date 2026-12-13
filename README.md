@@ -4,6 +4,8 @@
 >
 > **Apple** provides the macOS `afplay` and `launchd` tools used here. The archived audio and launch configuration have no confirmed individual author in the release notes. The separate [Carillon executable](https://github.com/kaoskinkae/Hackintosh-Chime-Boot-Sound) is the work of **Nicoswd**.
 
+[![guide · Sonoma & Sequoia](https://img.shields.io/badge/guide-Sonoma%20%26%20Sequoia-166b72?style=flat)](https://github.com/kaoskinkae/carillon-Sequoia-/releases) [![GitHub release downloads](https://img.shields.io/github/downloads/kaoskinkae/carillon-Sequoia-/total?label=downloads&color=385878)](https://github.com/kaoskinkae/carillon-Sequoia-/releases)
+
 This version plays an AIFF sound when macOS loads a system daemon. Playback depends on the audio device being available at that point in startup.
 
 ## Check the downloaded files
